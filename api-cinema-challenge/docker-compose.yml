@@ -1,0 +1,21 @@
+services:
+  api-cinema-challenge:
+    image: ${DOCKER_REGISTRY-}apicinemachallenge
+    build:
+      context: .
+      dockerfile: api-cinema-challenge/Dockerfile
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+ 
+  workshop.database:
+    container_name: workshop.database
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+    - ./.containers/workshop_db:/var/lib/postgresql/data
+    ports:
+        - 5432:5432
