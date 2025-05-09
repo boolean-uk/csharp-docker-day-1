@@ -1,27 +1,50 @@
-# C# Docker Day 1 Exercise
+# C# Entity Framework Introduction
 
-## Learning Objectives
+This repository comes setup with a
 
-- Complete & Deploy the exercise.wwwapi API project to a Docker Container
+## Setup
 
-## Instructions
 
-1. Fork this repository
-2. Clone your fork to your machine
-3. Open the project
+- Remove or rename the *appsettings.Example.json* so that you have an *appsettings.json, appsettings.Development.json* file in the root of the workshop.wwwapi project which contains:
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
 
-## Core and Extension
+```
 
-Dockerize an existing .NET Core Web API project, you may use this project, an existing webapi project or start a new one. If you use an existing one, just remove this project and delete from the directory, copy the project into the root and add to the solution.
-- Ensure your application has at least  a GET, POST, PUT and DELETE 
-- Ensure your application has at least 2 Entities and 2 tables in the database
-- Your API should connect to an [Neon](https://neon.tech) database instance that can be used for storing the data.
-- Be consistant and choose one of the following as a response from your endpoints:
-	- an anonymous object
-	- a custom DTO
-	- Automapper with DTO
+- Note the .gitignore file in the root of the project which prevents the build directories being uploaded:
+```
+*/**/bin/Debug   
+*/**/bin/Release   
+*/**/obj/Debug   
+*/**/obj/Release   
+/workshop.wwwapi/appsettings.json
+/workshop.wwwapi/appsettings.Development.json
+```
 
-Create a `Dockerfile` and any other associated files to allow you to deploy the application using a Docker Container.
 
-Make sure your `appsettings.json` file is on `.gitignore` so that it doesn't contain your private database connection strings.
+## Dependencies Installed
+- Install-Package Scalar.AspNetCore
+    - provides a /scalar endpoint 
+- Install-Package Swashbuckle.AspNetCore
+    - provides a /swagger endpoint
+- Install-Package Microsoft.EntityFrameworkCore.Design
+- Install-Package Microsoft.EntityFrameworkCore.InMemory
 
+## The Many to Many Rabbit Hole
+
+Click [here](https://learn.microsoft.com/en-us/ef/core/modeling/relationships/many-to-many) to see the Microsoft documentation on doing a Many to Many in Entity Framework.  Be aware that you'll need to be a bit careful on how you name your Id's AND Fk's in your classes.  Here I've kept things very simple and I think EF understands this when creating the migration script!
+
+To view the constraints that have been added you 
+## Seeding Data
+
+See How I've seeded the data in the project.  
+
+##
