@@ -492,3 +492,5 @@ $RECYCLE.BIN/
 */**/obj/Debug   
 */**/obj/Release   
 Migrations/
+/exercise.wwwapi/appsettings.Development.json
+/exercise.wwwapi/Properties/launchSettings.json
