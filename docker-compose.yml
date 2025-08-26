@@ -1,0 +1,6 @@
+services:
+  api-cinema-challenge:
+    image: ${DOCKER_REGISTRY-}apicinemachallenge
+    build:
+      context: .
+      dockerfile: api-cinema-challenge/Dockerfile
