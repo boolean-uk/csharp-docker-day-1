@@ -1,7 +1,6 @@
 using exercise.wwwapi.Data;
 using exercise.wwwapi.Endpoints;
-using Microsoft.EntityFrameworkCore;
-using System.Diagnostics;
+using exercise.wwwapi.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,11 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<DataContext>(opt => {
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnectionString"));
-    opt.LogTo(message => Debug.WriteLine(message));
-});
-    
+builder.Services.AddDbContext<DatabaseContext>();
+builder.Services.AddScoped<IRepository,Repository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -24,10 +20,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.StudentEndpointConfiguration(); //core
-app.CourseEndpointConfiguration(); //extension
-app.ApplyProjectMigrations();
-
+app.ConfigurePatientEndpoint();
 app.Run();
 
+public partial class Program { } // needed for testing - please ignore
