@@ -1,0 +1,7 @@
+﻿services:
+  api-cinema-challenge:
+    image: api-cinema-challenge
+    build:
+      context: .
+      dockerfile: api-cinema-challenge/Dockerfile
+
