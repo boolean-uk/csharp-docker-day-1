@@ -35,7 +35,15 @@ public static class CustomerEndpoints
         };
         customerRepository.Insert(customer);
         await customerRepository.SaveAsync();
-        return Results.Created("/", customer);
+        return Results.Created("/", new
+        {
+            customer.Id,
+            customer.Email,
+            customer.Name,
+            customer.Phone,
+            customer.CreatedAt,
+            customer.UpdatedAt
+        });
     }
 
     [Authorize]
@@ -52,7 +60,10 @@ public static class CustomerEndpoints
             return Results.NoContent();
         }
 
-        return Results.Ok(resultArray);
+        return Results.Ok(new
+        {
+            Results = resultArray,
+        });
     }
     
     [Authorize]
@@ -75,7 +86,15 @@ public static class CustomerEndpoints
         customerRepository.Update(customer);
         await customerRepository.SaveAsync();
         
-        return Results.Ok(customer);
+        return Results.Ok(new
+        {
+            customer.Id,
+            customer.Name,
+            customer.Phone,
+            customer.Email,
+            customer.CreatedAt,
+            customer.UpdatedAt
+        });
     }
 
     [Authorize]
@@ -93,6 +112,14 @@ public static class CustomerEndpoints
         customerRepository.Delete(customer);
         await customerRepository.SaveAsync();
         
-        return Results.Ok(customer);
+        return Results.Ok(new
+        {
+            customer.Id,
+            customer.Name,
+            customer.Phone,
+            customer.Email,
+            customer.CreatedAt,
+            customer.UpdatedAt
+        });
     }
 }

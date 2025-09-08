@@ -36,12 +36,12 @@ public static class ScreeningEndpoints
         screeningRepository.Insert(screening);
         await screeningRepository.SaveAsync();
         
-        return Results.Created("/", new ScreeningPost
+        return Results.Created("/", new
         {
-            Id = screening.Id,
-            ScreenNumber = screening.ScreenNumber,
-            Capacity = screening.Capacity,
-            StartsAt = screening.StartsAt,
+            screening.Id,
+            screening.ScreenNumber,
+            screening.Capacity,
+            screening.StartsAt,
             CreatedAt = createdAt,
             UpdatedAt = createdAt,
         });
@@ -71,6 +71,9 @@ public static class ScreeningEndpoints
             return Results.NoContent();
         }
 
-        return Results.Ok(postResults);
+        return Results.Ok(new
+        {
+            Results = postResults,
+        });
     }
 }

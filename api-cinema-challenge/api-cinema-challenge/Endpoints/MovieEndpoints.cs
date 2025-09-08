@@ -13,8 +13,11 @@ public static class MovieEndpoints
         var movies = app.MapGroup("movies");
         movies.MapPost("/", Create).WithDescription("Create a new movie.");
         movies.MapGet("/", GetAll).WithDescription("Get a list of every movie.");
-        movies.MapPatch("/{id:int}", Update).WithDescription("Update an existing movie. For ease of implementation, all fields are required from the client.");
-        movies.MapDelete("/{id:int}", Delete).WithDescription("Delete an existing movie. When deleting data, it's useful to send the deleted record back to the client so they can re-create it if deletion was a mistake.");
+        movies.MapPatch("/{id:int}", Update)
+            .WithDescription(
+                "Update an existing movie. For ease of implementation, all fields are required from the client.");
+        movies.MapDelete("/{id:int}", Delete).WithDescription(
+            "Delete an existing movie. When deleting data, it's useful to send the deleted record back to the client so they can re-create it if deletion was a mistake.");
     }
 
     [Authorize]
@@ -35,14 +38,14 @@ public static class MovieEndpoints
 
         movieRepository.Insert(movie);
         await movieRepository.SaveAsync();
-        
-        return Results.Created("/", new MoviePost
+
+        return Results.Created("/", new
         {
-            Id = movie.Id,
-            Title = movie.Title,
-            Rating = movie.Rating,
-            Description = movie.Description,
-            RuntimeMins = movie.RuntimeMins,
+            movie.Id,
+            movie.Title,
+            movie.Rating,
+            movie.Description,
+            movie.RuntimeMins,
             CreatedAt = createdAt,
             UpdatedAt = createdAt,
         });
@@ -56,15 +59,15 @@ public static class MovieEndpoints
     {
         var result = await movieRepository.GetAllAsync();
         var postResults = result.Select(m =>
-            new MoviePost
+            new
             {
-                Id = m.Id,
-                Title = m.Title,
-                Description = m.Description,
-                Rating = m.Rating,
-                RuntimeMins = m.RuntimeMins,
-                CreatedAt = m.CreatedAt,
-                UpdatedAt = m.UpdatedAt
+                m.Id,
+                m.Title,
+                m.Description,
+                m.Rating,
+                m.RuntimeMins,
+                m.CreatedAt,
+                m.UpdatedAt
             }
         ).ToArray();
 
@@ -72,10 +75,13 @@ public static class MovieEndpoints
         {
             return Results.NoContent();
         }
-        
-        return Results.Ok(postResults);
+
+        return Results.Ok(new
+        {
+            Results = postResults,
+        });
     }
-    
+
     [Authorize]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -87,27 +93,27 @@ public static class MovieEndpoints
         {
             return Results.NotFound("Movie not found");
         }
-        
+
         movie.Title = moviePut.Title;
         movie.Description = moviePut.Description;
         movie.Rating = moviePut.Rating;
         movie.RuntimeMins = moviePut.RuntimeMins;
-        
+
         movieRepository.Update(movie);
         await movieRepository.SaveAsync();
-        
-        return Results.Ok(new MoviePost
+
+        return Results.Ok(new
         {
-            Id = movie.Id,
-            Title = movie.Title,
-            Description = movie.Description,
-            Rating = movie.Rating,
-            RuntimeMins = movie.RuntimeMins,
-            CreatedAt = movie.CreatedAt,
-            UpdatedAt = movie.UpdatedAt
+            movie.Id,
+            movie.Title,
+            movie.Description,
+            movie.Rating,
+            movie.RuntimeMins,
+            movie.CreatedAt,
+            movie.UpdatedAt
         });
     }
-    
+
     [Authorize]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -122,16 +128,16 @@ public static class MovieEndpoints
 
         movieRepository.Delete(movie);
         await movieRepository.SaveAsync();
-        
-        return Results.Ok(new MoviePost
+
+        return Results.Ok(new
         {
-            Id = movie.Id,
-            Title = movie.Title,
-            Description = movie.Description,
-            Rating = movie.Rating,
-            RuntimeMins = movie.RuntimeMins,
-            CreatedAt = movie.CreatedAt,
-            UpdatedAt = movie.UpdatedAt
+            movie.Id,
+            movie.Title,
+            movie.Description,
+            movie.Rating,
+            movie.RuntimeMins,
+            movie.CreatedAt,
+            movie.UpdatedAt
         });
     }
 }

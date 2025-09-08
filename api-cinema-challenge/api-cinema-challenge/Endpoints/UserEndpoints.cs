@@ -41,15 +41,16 @@ public static class UserEndpoints
         repository.Insert(user);
         await repository.SaveAsync();
 
-        return Results.Ok(new RegisterSuccessDTO
+        return Results.Ok(new
         {
-            Username = request.Username,
+            request.Username,
         });
     }
 
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    private static async Task<IResult> Login(IRepository<User> repository, LoginRequestDTO request, IConfigurationSettings configurationSettings)
+    private static async Task<IResult> Login(IRepository<User> repository, LoginRequestDTO request,
+        IConfigurationSettings configurationSettings)
     {
         var users = await repository.GetAllAsync();
 
@@ -65,7 +66,7 @@ public static class UserEndpoints
         }
 
         var token = CreateToken(user, configurationSettings);
-        return Results.Ok(new LoginSuccessDTO
+        return Results.Ok(new
         {
             Token = token,
         });
