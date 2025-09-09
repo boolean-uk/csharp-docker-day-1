@@ -8,7 +8,7 @@
 
 1. Fork this repository
 2. Clone your fork to your machine
-3. Open the project
+3. Open the project 
 
 ## Core and Extension
 
