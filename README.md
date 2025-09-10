@@ -1,5 +1,8 @@
 # C# Docker Day 1 Exercise
 
+## Cinema challenge
+- https://github.com/romaneriksen/csharp-api-cinema-challenge
+
 ## Learning Objectives
 
 - Complete & Deploy the exercise.wwwapi API project to a Docker Container
